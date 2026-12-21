@@ -2,30 +2,31 @@
 
 /**
  * main - entry point of the simple shell
+ * @argc: number of arguments
+ * @argv: array of arguments
  *
- * Return: 0 on success
+ * Return: status of the last command
  */
-int main(void)
+int main(int argc, char **argv)
 {
-	char *line = NULL;
+	char *line = NULL, *cmd;
 	size_t len = 0;
-	ssize_t nread;
+	int count = 0, status = 0;
 
+	(void)argc;
 	while (1)
 	{
 		if (isatty(STDIN_FILENO))
 			write(STDOUT_FILENO, PROMPT, 4);
-
-		nread = getline(&line, &len, stdin);
-		if (nread == -1)
+		if (getline(&line, &len, stdin) == -1)
 			break;
-
-		write(STDOUT_FILENO, line, nread);
+		count++;
+		cmd = strtok(line, " \t\n");
+		if (cmd != NULL)
+			status = execute(cmd, line, argv[0], count);
 	}
-
 	if (isatty(STDIN_FILENO))
 		write(STDOUT_FILENO, "\n", 1);
-
 	free(line);
-	return (0);
+	return (status);
 }

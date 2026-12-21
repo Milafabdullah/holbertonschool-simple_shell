@@ -1,0 +1,13 @@
+.TH SIMPLE_SHELL 1 "December 2026" "1.0" "Simple Shell Manual"
+.SH NAME
+hsh \- a simple UNIX command line interpreter
+.SH SYNOPSIS
+.B hsh
+.SH DESCRIPTION
+.B hsh
+reads commands from standard input and executes them.
+It works in interactive and non-interactive mode.
+.SH EXIT
+Press Ctrl+D to leave the shell.
+.SH AUTHORS
+See the AUTHORS file.

@@ -9,7 +9,8 @@
  */
 int main(int argc, char **argv)
 {
-	char *line = NULL, *cmd;
+	char *line = NULL;
+	char *args[MAX_ARGS];
 	size_t len = 0;
 	int count = 0, status = 0;
 
@@ -21,9 +22,8 @@ int main(int argc, char **argv)
 		if (getline(&line, &len, stdin) == -1)
 			break;
 		count++;
-		cmd = strtok(line, " \t\n");
-		if (cmd != NULL)
-			status = execute(cmd, line, argv[0], count);
+		if (split_line(line, args) > 0)
+			status = execute(args, line, argv[0], count);
 	}
 	if (isatty(STDIN_FILENO))
 		write(STDOUT_FILENO, "\n", 1);

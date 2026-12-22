@@ -14,8 +14,7 @@
 
 extern char **environ;
 
-int execute(char *cmd, char *line, char
+int split_line(char *line, char **args);
 int execute(char **args, char *line, char *name, int count);
- *name, int count);
 
 #endif /* SHELL_H */

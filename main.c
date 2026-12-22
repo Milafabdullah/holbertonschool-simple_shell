@@ -23,7 +23,14 @@ int main(int argc, char **argv)
 			break;
 		count++;
 		if (split_line(line, args) > 0)
+		{
+			if (strcmp(args[0], "exit") == 0)
+			{
+				free(line);
+				return (status);
+			}
 			status = execute(args, line, argv[0], count);
+		}
 	}
 	if (isatty(STDIN_FILENO))
 		write(STDOUT_FILENO, "\n", 1);

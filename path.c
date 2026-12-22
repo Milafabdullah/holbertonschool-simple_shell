@@ -59,3 +59,4 @@ char *find_path(char *cmd)
 	free(path_copy);
 	return (NULL);
 }
+

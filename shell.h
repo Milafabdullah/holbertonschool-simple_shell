@@ -16,5 +16,7 @@ extern char **environ;
 
 int split_line(char *line, char **args);
 int execute(char **args, char *line, char *name, int count);
+char *_getenv(const char *name);
+char *find_path(char *cmd);
 
 #endif /* SHELL_H */

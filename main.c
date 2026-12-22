@@ -29,7 +29,10 @@ int main(int argc, char **argv)
 				free(line);
 				return (status);
 			}
-			status = execute(args, line, argv[0], count);
+			if (strcmp(args[0], "env") == 0)
+				status = print_env();
+			else
+				status = execute(args, line, argv[0], count);
 		}
 	}
 	if (isatty(STDIN_FILENO))
